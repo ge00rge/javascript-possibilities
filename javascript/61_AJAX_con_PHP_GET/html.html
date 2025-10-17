@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--vamos a ver como manejar un array desde el lado del servidor con PHP-->
+    <script>
+        // no se carga js hasta que no se cargue js de la pagina:
+        window.addEventListener("load", inicio)
+        // cada vez que escribimos en el input una letra, hacemos peticion al servidor.
+        function inicio(){
+            // keyup = cuando pulsamos una letra y levantamos un dedo
+            document.getElementById("nombre").addEventListener("keyup", mostrar_nombre);
+        }
+
+        function mostrar_nombre(e){
+            var cadena = e.target.value; // document.getElementById("nombre").value
+
+            // comprobar que hay en cadena 
+            // si a levantar la tecla no hay nada (al borrar)
+            if (cadena.length==0) {
+                document.getElementById("sugerencia").innerHTML="";
+            }else{
+                var xhr = new XMLHttpRequest();
+                // cada vez que se envia una solicitud al servidor en procesamiento hay 5 fases, en cada cambio de fase, se ejecuta la funcion de abajo:
+                xhr.onreadystatechange = function(){
+                    if (this.readyState==4 && this.status==200){
+                            // usamos this.responseText por PHP
+                            document.getElementById("sugerencia").innerHTML=this.responseText;
+                    }
+                };
+                // como vamos a enviar dato por GET los pasamos por la URL:
+                xhr.open("GET","array_nombres.php?nombre="+cadena,true);
+                xhr.send();
+            }
+        }
+
+    </script>
+</head>
+<body>
+    <!--Escribir en input un texto y el p vaya haciendo sugerencias de nombre.
+        Cuando vayamos escribiendo el texto hagamos peticion a servidor que es archivo php que es array con nombres.-->
+    <p><b>Escibe un nobre en el cuadro inferior:</b></p>
+    <form type="text" id="nombre">
+        <input type="text" id="nombre">
+    </form>
+    <p>Sugerencias: <span id="sugerencia"></span></p>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--Control de los eventos accionados por el usuario.-->
+    <h1 id="eventos">Obtener informacion de un evento</h1>
+    <h2 id="parrafo1">Parrafo 1</h2>
+    <h2 id="parrafo2">Parrafo 2</h2>
+    <script>
+        // asignamos 2 eventos diferentes al mismo elemento.
+        document.getElementById("eventos").addEventListener("mouseover",manejador);
+        document.getElementById("eventos").addEventListener("mouseout",manejador);
+        
+        document.getElementById("parrafo1").addEventListener("click", saludo);
+        document.getElementById("parrafo2").addEventListener("click", saludo);
+
+        /*
+        Funcion manejador tiene un parametro.
+        El navegador crea automaticamente un objeto cuando realizamos la accion "mouseover".
+        Sirve para gestionar el evento (sobretodo cuando un mismo elemento tiene > 1 evento).
+        Permite que en vez de tener una funcion definida por evento podamos tener todos los eventos bajo una misma funcion.
+        */
+        function manejador(e){
+            // valoramos posibilidad de que se use un navegador de microsoft (lo que provoca que no se genere el objeto e)
+            // por lo que usaremos el metodo que sirve para generar un evento.
+            if (!e) e = window.event;
+
+            // e.type = permite saber de que evento se trata:
+            switch(e.type){
+                case "mouseover": 
+                    this.style.color="purple";
+                    break;
+                case "mouseout": 
+                    this.style.color="yellow";
+                    break;
+            }
+        }
+
+        function saludo(e){
+            // valoramos posibilidad de que se use un navegador de microsoft.
+            if (!e) e = window.event;
+            
+            // para saber a que elemento corresponde, empleamos el e.target para localizar el elemento por su id.
+            if (e.target.id =="parrafo1"){
+                alert("Has pulsado el primer parrafo!");
+            }
+            else if (e.target.id=="parrafo2"){
+                alert("Has pulsado el " + e.target.id);
+            }
+                
+        }
+
+    </script>
+</body>
+</html>

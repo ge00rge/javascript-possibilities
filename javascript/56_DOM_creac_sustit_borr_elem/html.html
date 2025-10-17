@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .miclase {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        // script no se ejecute hasta que se haya cargado la pagina por completo:
+        // window.onload=inicio;
+        window.addEventListener("load", inicio);
+
+        function inicio(){
+            document.getElementById("crearparrafo").addEventListener("click", crearparrafo);
+            document.getElementById("crearimagen").addEventListener("click", crearimagen);
+            document.getElementById("borrarultimo").addEventListener("click", borrarultimo);
+            document.getElementById("borrarprimero").addEventListener("click", borrarprimero);
+            document.getElementById("sustituirprimerovacio").addEventListener("click", sustituirprimero);
+
+        }
+
+        function crearparrafo(){
+            // 1- crear nuevo elemento con js:
+            var parrafo = document.createElement("p");
+            // 2- crear texto del elemento: createTextNode
+            var texto=document.createTextNode(document.getElementById("texto").value);
+            // 3- metemos texto en el elemento parrafo
+            parrafo.appendChild(texto);
+
+            // 4- Añadir atributos:
+            // parrafo.className="miclase";
+            parrafo.setAttribute("class","miclase")
+            
+            // 5- metemos parrafo en el div:
+            var cont = document.getElementById("div1");
+            cont.appendChild(parrafo);
+        }
+
+
+        function crearimagen(){
+            // 1- crear nuevo elemento con js:
+            var imagen = document.createElement("img");
+
+            // 2- Añadir atributos:
+            // imagen.src="ruta";
+            imagen.setAttribute("src","/home/jorgesanchez/Imágenes/meme.png");
+            imagen.setAttribute("alt","Introduce texto alternativo");
+
+            // 3- metemos imagen en el div:
+            var cont = document.getElementById("div1");
+            cont.appendChild(imagen);
+        }
+
+        function borrarultimo(){
+            var cont = document.getElementById("div1");
+            // seleccionar ultimo hijo
+            var hijo = cont.lastChild;
+            cont.removeChild(hijo);
+        }
+
+        function borrarprimero(){
+            var cont = document.getElementById("div1");
+            // seleccionar primer hijo
+            var hijo = cont.firstChild;
+            cont.removeChild(hijo);
+        }
+
+        function sustituirprimero(){
+            var cont = document.getElementById("div1");
+
+            var parrafo = document.createElement("p");
+            var texto = document.createTextNode("vacio");
+            parrafo.appendChild(texto);
+
+            // sustituir elemento :
+            cont.replaceChild(parrafo, cont.firstChild);
+
+
+        }
+
+
+    </script>
+
+
+    <div id="div1"></div>
+    <br>
+    <textarea id="texto"></textarea>
+    <br>
+    <button id="crearparrafo">crear parrafo</button>
+    <button id="crearimagen">crear imagen</button>
+    <button id="borrarultimo">borrar ultimo</button>
+    <button id="borrarprimero">borrar primero</button>
+    <button id="sustituirprimerovacio">sustituir primer parrafo por vacio</button>
+
+
+
+</body>
+</html>

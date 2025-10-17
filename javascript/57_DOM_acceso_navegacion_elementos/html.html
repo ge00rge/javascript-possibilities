@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // una vez descargado todo el html ejecutamos funcion inicio
+        window.addEventListener("load", inicio);
+        function inicio(){
+            for(var i=0;i<document.getElementsByTagName("h2").length;i++){
+                document.getElementsByTagName("h2")[i].addEventListener("click",recorreradelante);
+            }
+        }
+
+        function recorreradelante(e){
+            var texto= "";
+            var h2=e.target;
+            texto += "Has elegido: " + h2.textContent;
+
+            // seleccionar el padre de h2
+            var padre = h2.parentElement;
+            texto += " que sesta situada en el "+ padre.id+"<br>"
+            
+            // seleccionar hermano de h2
+            // ul hermano de h2, son ambos hijos del div
+            // h2.nextSibling = cogeria lo que hay entre 2 tags (porque ambas estan separadas por salto de linea)
+            
+            var ul = h2.nextElementSibling
+            texto += "El hermano de h2 es: " + ul.id + "<br>"
+
+            // numero de hijos de h2:
+            //  ul.childNodes= incluye texto y comentarios, children no.
+            texto += "El numero de provicias es: "+ ul.children.length+"<br>"
+
+            var hijo = ul.firstChild;
+            // si quisieramos refereciar al ultimo hijo usariamos lastChild
+            while (hijo!==null){
+                texto+=" "+ hijo.textContent;
+                hijo = hijo.nextElementSibling;
+                // si quisieramos seleccionar el anterior usariamos el previousElementSibling
+            }
+
+            // mostramos el texto:
+            document.getElementById("texto").innerHTML=texto;
+            //
+        
+        }
+
+
+    </script>
+</head>
+<body>
+    <div id="norte">
+        <h2>Galicia</h2>
+        <ul id="lista">
+            <li>A coruña</li>
+            <li>Lugo</li>
+            <li>Pontevedra</li>
+            <li>Ourense</li>
+        </ul>
+    </div>
+
+    <div id="este">
+        <h2>Comunidad valenciana</h2>
+        <ul id="lista">
+        <li>Valencia</li>
+        <li>Castellon</li>
+        <li>Alicante</li>
+        </ul>
+    </div>
+    <div id="texto"></div>
+</body>
+</html>

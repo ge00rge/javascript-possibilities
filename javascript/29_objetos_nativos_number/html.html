@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // double, float e int vienen representados todos por el objeto Number
+        
+        // 1. base
+        
+        // existen 4 bases: 2,8,10,16
+        var base10 = 128;
+        // base 2 = binario.
+        alert('128 en base 2 '+base10.toString(2));
+        // base 8 = octal.
+        alert('128 en base 8 '+base10.toString(8));
+
+        // 2. infinito
+        var div0 = Infinity;
+
+        var div1 = 2;
+        var div2 = 0;
+        alert("division 2/0 es: "+ div1/div2);
+
+        alert(typeof(div0));
+
+        // 3. NaN
+        var atipico = 100/"casa";
+        alert("100/casa devuelve un: "+ atipico);
+
+        var atipico2 = 100/'10';
+        alert("100 / '10' devuelve :" + atipico2);
+
+        alert("es nan atipico?: "+ isNaN(atipico));
+        
+        alert("de que tipo es Nan?: "+ typeof(atipico));
+
+        // numeros como objetos no recomendable, es lento respecto al nativo:
+        var num=123;
+        var num2= new Number(123);
+        var num3= new Number(123);
+        alert("typeof num :"+ typeof(num));
+        alert("typeof num2 :"+ typeof(num2));
+        alert("num==num2 :"+ num==num2);
+        alert("num===num2 :"+ num===num2);
+        alert("num2===num2 :"+ num2===num3);
+
+        // propiedades:
+        var maximo = Number.MAX_VALUE; alert('Numero maximo almacenable en js:'+ maximo);
+        var minimo = Number.MIN_VALUE; alert('Numero minimo almacenable en js:'+ minimo);
+        var neginf = Number.NEGATIVE_INFINITY; alert('-inf:'+ neginf);
+        var posinf = Number.POSITIVE_INFINITY; alert('-inf:'+ posinf);
+        var numnan = Number.NaN; alert('Nan: '+ numnan);
+
+        //metodos:
+
+        // toFixed(numero_decimales)
+        var x = 9.88374;
+        alert('tofixed con 0 decimales:'+x.toFixed(0));
+        alert('tofixed con 2 decimales:'+x.toFixed(2));
+        alert('tofixed con 6 decimales:'+x.toFixed(6));
+
+        // toPrecision(numero_cifras) considera parte entera y decimal
+        alert('toPrecision con todas cifras:'+x.toPrecision());
+        alert('toPrecision con 2 cifras:'+x.toPrecision(2));
+        alert('toPrecision con 6 cifras:'+x.toPrecision(6));
+
+        // toExponential: devuelve cadena con numero redondeado a notacion cientifica
+        alert('notacion cientifica: '+ x.toExponential(2));
+
+        // valueOf: devuelve valor primitivo de un objeto.
+        // toString: devuelve numero a string.
+        
+
+        //metodos global convertir variables a numeros:
+        
+        // Number(): devuelve valor numerico de una variable
+        alert('Number de true '+Number(true));
+        alert('Number de false '+Number(false));
+        alert('Number date '+ Number(new Date())); // devuelve num de milisegundos de fecha (1/1/1970)
+        alert("Str a num "+Number("10")); // devuelve num de str el 10
+        alert("Str a num "+Number("casa")); // devuelve NaN
+    
+        // parseInt() / parseFloat():
+        alert('parseint de un decimal: '+ parseInt("10.5")); // devuelve numero
+        alert('parseint de 2 numeros en str: '+ parseInt("10 20")); // devuelve primer numero
+        alert('parseint de 1 numero y 1 str: '+ parseInt("10 casa")); // devuelve numero
+        alert('parseint de 1 str y 1 numero: '+ parseInt("casa 10")); // devuelve NaN
+
+
+
+    </script>
+</body>
+</html>+ 

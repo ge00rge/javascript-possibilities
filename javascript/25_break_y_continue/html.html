@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // break: salta fuera de un bucle/switch finalizandolo
+        // continue: salta a la siguiente iteracion
+
+        var i;
+        for (i=0; i<10; i++){
+            if (i==3){
+                break;
+            }
+            alert("i = "+i)
+        }
+
+        var j;
+        for (j=0; j<10; j++){
+            if (j%2==0) {
+                continue;
+            }
+            else{
+                alert("el resto es: "+ j%2+ " para "+j+ " dividido entre 2");
+            }
+        }
+
+        // etiquetas: tiene que preceder una sentencia con el nombre de la etiqueta seguido de ':'
+
+        // ejemplo de break con etiqueta: se puede utilizar en un bloque de sentencias etiquetado.
+        var animales=["perro","gato","hamster"]
+
+        ver_animales:{
+            alert(animales[0]);
+            alert(animales[1]);
+            break ver_animales;
+            alert(animales[2]);
+        }
+
+        // ejemplo de continue con etiqueta ( no es muy util) ...
+
+
+    </script>
+</body>
+</html>

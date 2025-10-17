@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /*
+        Sintaxis de acceso a las propiedades de un objeto:
+        - objeto.propiedad;
+        - objeto["propiedad"]
+        - objeto[expresion]
+        */
+        var persona1 = {nombre: 'Jorge', apellido: 'Sanchez', año:1959};
+        alert(persona1.nombre);
+        alert(persona1["nombre"]);
+        var expresion="nombre";
+        alert(persona1[expresion])
+
+        /* recorrer a las propiedades de objeto:
+        sintaxis: for (nombre_variable in objeto){
+            objeto_nombre_variable;
+        }
+        */
+        for (variable in persona1){
+           alert(persona1[variable]);
+        }
+        
+        // añadir nueva propiedad a un objeto:
+
+        persona1.nacionalidad='Mongolia';
+        persona1["aficiones"]=['futbol','tenis'];
+        alert(persona1.aficiones);
+        
+        // borrar propiedad de un objeto
+        delete persona1.año;
+
+        
+        for (x in persona1){
+            alert(persona1[x]);
+        }
+
+    </script>
+</body>
+</html>

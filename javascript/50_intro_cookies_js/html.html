@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cookies en js </title>
+</head>
+<body>
+    <h1>COOKIES EN JS</h1>
+    <script>
+        /* - cookies: datos almacenados pequeños ficheros txt en nuestro navegador en nuestro equipo
+           - guarda info relativa al usuario (nº visitas, nombre del visitante, etc)
+           - fecha expiracion de cookies (si no informamos nada) es cuando cerramos el navegador.
+        */
+
+        // crear cookie: nombre de la cookie; fecha de expiracion (fmt UTC) ; edad maxima (fmt segundos) ; ruta ; dominio
+        // document.cookie= "usuario= Jorge Sanchez; expires= Thu, 16 Nov 2017 12:00:00 UTC; path=/;"
+
+        // creando cookie asi en el momento que se cierre navegador desaparecera:
+        document.cookie="usuario = Jorge Sanchez;";
+        document.cookie="sexo = hombre;"
+
+        // VIP: si luego modificamos una cookie todos parametros que pasamos al definirla deben de estar incluidas en la modificacion, sino la considerara
+        // una cookie diferente.
+
+        // leer cookie:
+        var miCookie=document.cookie;
+        alert(miCookie);
+
+        // modificar una cookie: solo hay que sobreescribirla
+        document.cookie = "sexo = mujer;";
+        alert(document.cookie);
+
+        // como borrar cookie: poner fecha expiracion anterior a la que nos encontramos
+        // tambien se pueden borrar desde el navegador
+        document.cookie = "usuario=; expires=Thu , 01 Jan 1970 00:00:01 GMT"
+        document.cookie = "sexo=; expires=Thu , 01 Jan 1970 00:00:01 GMT"
+        alert(document.cookie);
+
+    </script>
+</body>
+</html>

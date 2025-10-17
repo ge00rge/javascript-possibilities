@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="texto"></div>
+    <h1>AJAX</h1>
+    <!--Texto lo vamos a tomar del servidor. Debemos configurar servidor web local XAMPP y fichero holamundo.txt y html.html lo tendremos alojado en directorio htdocs
+        XAMPP: herramienta de desarrollo que te permite probar tu desarrollo web basado en PHP en tu propio ordenador sin necesidad de tener acceso a internet
+        XAMPP es una distribución de Apache que incluye diferentes softwares libres (MariaDB, PHP y Perl). 
+        Ejecutar desde el /opt/lampp/htdocs y seguir pasos de instalacion en https://blog.desdelinux.net/instalar-configurar-xampp-gnulinux/ y desde mozilla abriremos
+        http://localhost/59_AJAX_acceso_archivos_texto_XAMPP/html.html. 
+        Comandos XAMPP desde terminal: sudo /opt/lampp/lampp start , sudo /opt/lampp/lampp stop-->
+        <button id="cambia_contenido">Cambia contenido</button>
+    
+        <script>
+            window.addEventListener("load", inicio);
+
+            function inicio(){
+                document.getElementById("cambia_contenido").addEventListener("click",cambia_contenido);
+            }
+
+            var xhr = new XMLHttpRequest();
+    
+            function cambia_contenido(){
+            // cada vez que enviamos la solicitud va a ir cambiando el onreadystate. Cada vez que cambie ese estado se ejecuta esta funcion.
+            xhr.onreadystatechange=function(){
+                if (this.readyState==4 && this.status==200) 
+                    document.getElementById("texto").innerHTML=this.responseText;
+            };
+    
+            /* especificar solicitud con metodo open:
+               - GET/POST: tipo envio. GET: mas rapido , limite caracteres 2000, envio params a traves de la url: Datos enviados a partir de la ? del url.  
+               - Archivo: txt, php, xml, json
+               - metodo envio: true (metodo asincrono) o false.*/
+    
+            xhr.open("GET", "holamundo.txt", true);
+    
+            /* enviar solicitud al servidor con metodo send:
+               (Si usamos POST pasamos los datos por parametro) */
+             xhr.send();
+        }
+    
+        </script>
+    </body>
+    </html>

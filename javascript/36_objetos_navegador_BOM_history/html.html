@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /*
+        Caracterisiticas:
+        - guarda info de las RLS visitadas por el usuario dentro de una ventana del explorador.
+        - mayoria de navegadores soportan este objeto.
+        */
+
+
+        // propiedad:
+        alert("URLs del historial: "+ history.length);
+
+        // metodos:
+        
+        // carga url anterior en el historial:
+        function atras(){
+            history.back();
+        }
+
+        // carga siguiente url en el historial
+        function adelante(){
+            history.forward();
+        }
+
+        /* go(numero o url) 
+        - Si indicamos nº positivo va hacia delante un nº de paginas, si indicamos nº negativo va hacia atras nº de paginas
+        - Si indicamos url va a url en concreto.
+        */
+        function ir (){
+            var numero = prompt("indica numero para moverte en el historial");
+            history.go(numero);
+
+        }
+
+    </script>
+    <button onclick="atras()">Atras</button>
+    <button onclick="adelante()">Adelante</button>
+    <button onclick="ir()">Ir a pagina</button>
+</body>
+</html>

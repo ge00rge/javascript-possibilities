@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="pantalla"></p>
+    <script>
+        /*
+        caracteristicas: 
+        - Contiene la info de la ventana del visitante.
+        - La mayoria de los navegadores lo soportan.
+        */
+
+        // propiedades:
+        var texto = "";
+
+        // tamaño pantalla
+        texto += "<br/>Ancho: "+screen.width;
+        texto += "<br/>Alto: "+screen.height;
+
+        // tamaño pantalla sin barra de tareas: 
+        texto += "<br/>Ancho sin barra: "+ screen.availWidth;
+        texto += "<br/>Alto sin barra: "+ screen.availHeight;
+
+        // profundidad color pantalla:
+        texto += "<br/>Profundidad: "+ screen.colorDepth;
+        
+        // resolucion de color en bits por pixel:
+        texto += "<br/>Resolucion: "+ screen.pixelDepth;
+
+        document.getElementById("pantalla").innerHTML = texto;
+        
+    </script>
+</body>
+</html>

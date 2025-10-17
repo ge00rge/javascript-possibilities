@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Modelo de evento de w3c</h1>
+    <h3 id ="w3c">Modelo del w3c</h3>
+    <h3 id="w3canonima">Modelo del w3c con funciones anonimas</h3>
+    <script>
+        /* 
+        - elemento.addEventListener("nombre_del_evento(sin on delante)", funcion, false|true (fase de burbujeo= en que momento se ejecuta este evento))
+        - permite añadir todos los manejadores que queramos sobre el mismo elemento.
+        
+        */
+       document.getElementById("w3c").addEventListener("click", saludar_una_vez, false);
+       document.getElementById("w3c").addEventListener("click", colorearse, false);
+       document.getElementById("w3c").addEventListener("mouseover", fondo, false);
+
+
+        function saludar_una_vez(){
+        // queremos que solo se ejecute esto 1 vez
+            alert("Hola caracola");
+            // eliminar event listener: especificar el event listener que queremos quitar (tanto evento como accion):
+            document.getElementById("w3c").removeEventListener("click", saludar_una_vez);
+        
+        }
+
+        function colorearse(){
+            document.getElementById("w3c").style.color="red";
+        }
+
+        function fondo(){
+            document.getElementById("w3c").style.backgroundColor="yellow";
+        }
+
+        /* funciones anonimas:
+           - sintaxis: elemento.addEventListener("nombre_del_evento(sin on delante)", function (){instrucciones}, false)
+           - igual que el modelo de eventos normal pero definimos la funcion en el mismo manejador
+           - este modelo de registro de eventos se usa para chrome, mozilla, ect. Para versiones de Internet Explorer anteriores a IE9 se 
+             necesita otro modelo de eventos ( en lugar de addEventListener attachEvent)
+        */
+        document.getElementById("w3canonima").addEventListener("click", function(){this.style.background="green"});
+
+
+    </script>
+</body>
+</html>

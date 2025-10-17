@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // variables locales: 
+        /* - variables definen dentro funcion.
+           - Son accesibles solo dentro de la funcion
+           - Podemos declarar variables con mismo nombre en distintas funciones
+           - Variable local desaparece cuando finaliza la funcion.
+           */
+
+        function saludar(){
+            var saludo="Hola";
+            alert(saludo);
+        }
+        saludar();
+        alert (saludo);
+
+       // variables globales:
+       /* - se definen fuera de funciones.
+          - son accesibles dentro y fuera de las funciones
+          - desaparecen cuando se sale de la pagina */
+
+        var despedida="adios";
+        function despedir(){
+            alert(despedida);
+        }
+        despedir();
+        alert(despedida);
+
+
+        // variables automaticamente globales (asignar un valor si el var delante):
+        // - Si asignamos un valor a una variable no declarada se convierte en global.
+        
+        function preguntar() {
+            pregunta = "de que color es el caballo blanco de santiago?"
+        }
+        preguntar();
+        alert(pregunta);
+        
+        // variables locales y globales con el mismo nombre: 
+        var miVariable = "Fuera";
+        function ambito(){
+            var miVariable= "Dentro";
+            alert(miVariable);
+        }
+        alert(miVariable); // devuelve Fuera
+        ambito(); // devuelve dentro
+        alert(miVAriable); // devuelve fuera
+
+
+        // variable global redefinida dentro de una funcion
+        var miVariable2 = "Fuera";
+        function ambito2(){
+            miVariable2= "Dentro";
+            alert(miVariable2);
+        }
+        alert(miVariable2); // devuelve Fuera
+        ambito2(); // devuelve dentro
+        alert(miVAriable2); // devuelve dentro
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button type="button" id="vertodas">Ver todas las cookies</button>
+    <button type="button" id="crearcookie">Crear cookie</button>
+    <button type="button" id="modificarcookie">Modificar cookie</button>
+    <button type="button" id="leercookie">Leer cookie</button>
+    <button type="button" id="borrarcookie">Borrar cookie</button>
+
+    <script>
+
+        document.getElementById("vertodas").addEventListener("click", ver_cookies);
+        document.getElementById("crearcookie").addEventListener("click", crear_modif_cookie);
+        document.getElementById("modificarcookie").addEventListener("click",crear_modif_cookie);
+        document.getElementById("leercookie").addEventListener("click", leer_cookie);
+        document.getElementById("borrarcookie").addEventListener("click", borrar_cookie);
+
+        
+        
+        // funciones asociadas a los eventos:
+        function ver_cookies(){
+            alert( "Las cookies actuales son: "+ document.cookie);
+        }
+
+        function crear_modif_cookie(){
+            var nombre= prompt("introduzca nombre de la cookie"); 
+            var valor= prompt("introduzca valor de la cookie");
+            var expiracion=parseInt(prompt("Introduzca numero de dias para que expire"));
+            set_cookie(nombre, valor, expiracion);
+            ver_cookies();
+        }
+
+        function leer_cookie(){
+            var nombre= prompt("introduzca nombre de la cookie a leer");
+            alert(get_cookie(nombre));
+        }
+
+        function borrar_cookie(){
+            var nombre = prompt("Introduzca nombre de la cookie a borrar");
+            delete_cookie(nombre);
+            
+        }
+
+        // FUNCIONES DE COOKIES MUY UTILES
+        
+        function delete_cookie(nombre){
+            // pasando 0 como parametro supone la fecha mas baja que va a encontrar el sistema.
+            set_cookie(nombre, "", 0);
+        }
+
+        // funciones propuestas por w3c para cookies:
+
+        // funcion para crear / modificar cookies con su fecha de expiracion
+        function set_cookie(nombre, valor, expiracion){
+            var fecha = new Date(); // fecha actual
+            // expiracion*24*60*60*1000 = añadimos a la fecha en la que nos encontramos el numero de dias.
+            fecha.setTime(fecha.getTime()+expiracion*24*60*60*1000); 
+            var expiracion = "expires="+ fecha.toUTCString();
+            document.cookie=nombre+"="+valor+";"+expiracion+";path=/";
+        }
+        // funcion para extraer una cookie
+        function get_cookie(nombre){
+            var nombre = nombre+"=";
+            var array=document.cookie.split(";");
+            for (var i=0; i<array.length; i++){
+                var c = array[i];
+                while(c.charAt(0)==" "){}
+                    c=c.subString();
+            }
+                if (c.indexOf(nombre)==0){
+                    return c.substring(nombre.length, c.length);
+                }
+            return ""
+        }
+
+    </script>
+</body>
+</html>

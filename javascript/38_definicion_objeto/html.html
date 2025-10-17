@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        /* definicion de objeto: 
+        - valor de js que no sea un number, string, boolean, symbol, null o undefined.
+        - coleccion de propiedades donde cada propiedad tiene nombre y valor.
+        */
+
+        //1. Definir un objeto simple utilizando un literal:
+        var persona1 = {nombre:"jorge",
+                        apellido:'sanchez',
+                        año:1959};
+
+        //2. Definir y crear objeto simple usando la palabra new:
+        var persona2 = new Object();
+        persona2.nombre = "jorge";
+        persona2['apellido'] = "sanchez";
+        persona2.año=1959;
+
+        //3. Definir un constructor de un objeto y crear objetos del tipo construido:
+        // (estanos creando plantilla de objetos)
+        function persona3 (nombre, apellido, año){
+            this.nombre=nombre;
+            this.apellido=apellido;
+            this.año=año;
+        }
+
+        var jor = new persona3('Jorge','sanchez',1959)
+
+        /* this palabra reservada:
+        - hace referencia al propietario de la funcion que esta invocandose.
+        - hace referencia al objeto donde la funcion es un metodo.
+        */
+
+    </script>
+</body>
+</html>

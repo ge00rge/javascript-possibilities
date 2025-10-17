@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var animales = ['perro','gato','hamster'];
+
+        var miAnimal=animales[0];
+
+        // propiedades:
+    
+    	 //length: devuelve longitud array
+	    document.write("<br/>La longitud del array es: "+animales.length);
+        
+        document.write("<br/><br/>Todos los elementos:")
+    
+        for (var i=0; i<animales.length; i++){
+            document.write("<br/>"+animales[i]);
+        }
+
+        // metodos:
+
+        //Array.isArray(nombre_array): devuelve true si es objeto tipo Array
+        document.write("<br/> Es un array?: "+ Array.isArray(animales));
+        // instanceof Array:
+        document.write("<br/>Otra forma saber si es array: "+ animales instanceof Array);
+
+        // toString(): convierte array a str:
+        document.write("<br/> El array tipo string es: "+ animales.toString());
+
+        // join(separador): convierte array a str separado con un separador:
+        document.write("<br/> El array join es: "+ animales.join(" * "))
+
+        // pop(): extrae ultimo elemento del array. Asignar a una variable!
+        // shift(): extrar primer elemento del array. Asignar a una variable!
+
+        var ultimo = animales.pop()
+        document.write("<br/> Despues de sacar "+ ultimo+ " quedan "+ animales.toString());
+
+        // delete nombreArray[indice] : elimina un elemento y lo transforma a undefined.
+
+        // push(elemento) : añade un elemento al final del array
+        // unshift(elemento): añade elemento al principio del array
+        animales.push("Jirafa");
+        document.write("<br/>la lista de animales despues de añadir jirafa quedaria: "+ animales.toString());
+
+        // splice(posicion_a_partir_de_insertar_o_borrar_elemento , elementos_a_borrar , elementos_a_añadir_Separados_por_comas)
+
+        animales.splice(2,1,"vaca","toro");
+        document.write("<br/> Despues de meter 2 y borrar 1 quedan: "+ animales.toString());
+
+        // slice(posicion_inicial, opcionalmente-posicion_final)
+        var subarray = animales.slice(1,3);
+        document.write("<br/>El subarray entre 1-3 es: "+ subarray.toString());
+
+        // concat(lista de arrays separador por comas)
+        var mas_animales = ["Burro","Mula"];
+        animales.concat(mas_animales);
+        document.write("<br/>La concatenacion de arrays devuelve: "+ animales.toString());
+
+        //copyWithin(): copia elementos de array y sustituye por otros.
+        //fill(elemento): sustituye todos elementos del array por elemento indicado.
+
+        // metodos de busqueda:
+
+        // indexOf(elemento): posicion en la que se encuentra un elemento
+        document.write("<br/>La primera posicion de Toro es: "+animales.indexOf("Toro"));
+
+        // metodos ordenacion e invertir orden array:
+
+        // reverse(): invierte orden de array:
+        animales.reverse();
+
+        document.write("<br/> El array despues de invertir es: "+ animales.toString());
+
+        // sort(): ordenar array
+        animales.sort();
+
+        document.write("<br/>El array despues de ordenar es: "+ animales.toString());
+
+    </script>
+</body>
+</html>

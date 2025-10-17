@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id ="demo"></div>
+
+    <script>
+        var objeto1 = {"nombre":"Ada", 
+                       "nacimiento":1815,
+                        "pais":"UK"};
+        
+        
+        
+        alert(objeto1.nombre + " "+ objeto1["nacimiento"]+ " "+ objeto1.pais);
+
+        for (var val in objeto1){
+            document.getElementById("demo").innerHTML+=val+":"+objeto1[val]+"<br/>"
+
+        }
+
+        var objeto2 = {"nombre":"Ada", 
+                       "nacimiento":1815,
+                        "pais":"UK",
+                        "hijos":{"hijo1":"Anne",
+                                "hijo2":"Mike", "hijo3":"Louis"}};
+
+        var y = objeto2.hijos.hijo1;
+
+        var objeto3 = {"hijos":["mike","louis","josh"]};
+        var z = objeto3.hijos[1];
+
+        var z1=""
+        for (var i in objeto3.hijos){
+            z1+=objeto3.hijos[i]+ ", ";
+        }
+        document.getElementById("demo").innerHTML += "Todos los sons: "+z1+"<br>";
+
+    </script>
+</body>
+</html>

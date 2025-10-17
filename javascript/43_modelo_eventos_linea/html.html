@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--
+    Registro de eventos en linea = eventos en atributos HTML
+    Registro de eventos en linea: Mecanismo que se acciona cuando usuario realiza cambio sobre pagina web (ej: pulsar un boton).
+    Capturar un evento: programar una accion para que se realice una tarea.
+    Manejador: - accion que nosotros vamos a manejar. 
+               - En evento click el manejador es onClick
+               - mayoria manejadores empiezan con 'on' delante
+    DOM: El encargado de gestionar los eventos. (Document Object Model)
+
+    Mas info en : w3 schools: HTML event attributes. https://www.w3schools.com/tags/ref_eventattributes.asp
+    
+    Modo de registro de eventos en linea no es recomendable utilizarse porque mezclamos codigo js con etiquetas html.-->
+
+</head>
+
+
+<body onload="alert('La pagina se ha cargado correctamente')">
+    <h1>Modelo de registro de eventos en linea:</h1>
+    
+    <!-- +++++++ Manejadores como atributos de etiqueta : +++++++++ -->
+    
+    <!--Cada elemento XHTML tiene sus posibles eventos como propiedades-->
+    <!--Es recomendable usar el this para hacer referencia al propio elemento-->
+    <h3 id="cab1" onclick="this.innerHTML='JS en XHTML y manejador como atributo'" 
+                  onmouseover="this.style.background='red'"
+                  onmouseout="this.style.background='white'">Pulsa aqui para ver lo que se ejecuta</h3>
+
+    <!-- +++++++ Manejadores como funciones externas: +++++++ -->
+    
+    <h3 onclick="cambiar(this)">Pulsa aqui para ver lo que se ejecuta</h3>
+
+    <script>
+        function cambiar(elem){
+            elem.innerHTML ="JS en XHTML y funcion externa";
+        }
+    </script>
+
+    <!-- Hay acciones que desencadenan varios eventos. Ej: submit desencadena onmousedown, onclick, onmouseup, onsubmit
+         Para evitar que el navegador ejecute la accion por defecto tenemos que añadir el "return false"
+    -->
+    <a href="http://www.google.com" onclick="alertar(); return false;">Pulsa aqui para ver que se ejecuta</a>
+
+    <script>
+        function alertar(){
+            alert("vamos a google!!!")
+        }
+    </script>
+    <br>
+    <!-- -->
+    <a href="http://www.google.com" onclick="return preguntar();">Pulsa aqui para ver que se ejecuta</a>
+
+    <script>
+        function preguntar(){
+            return confirm("Deseas ir a google?")
+        }
+    </script>
+
+    <!-- Carga de la pagina con el evento onload: permite indicar a la pagina que no cargue ningun js hasta que no haya cargado todo el HTML 
+         Escribiremos la etiqueta: <body onload="funcion_ejecutar"> -->
+
+
+</body>
+</html>

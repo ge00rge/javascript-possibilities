@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Modelo de registro de eventos tradicional</h1>
+        
+    <!--Registro de eventos tradicional= aplicar sobre un elemento, un evento a traves de un js. 
+        Forma mas correcta ya que separa HTML de JS.
+        No permite asociar dos eventos del mismo tipo a un elemento.-->
+
+    <h3 id="tradicional">Pulsa aqui para ver que se ejecuta</h3>
+
+    <script>
+
+        document.getElementById("tradicional").onclick=cambiar; // sin parentesis!!!
+
+        function cambiar(){
+            alert("Entramos en cambiar");
+            document.getElementById("tradicional").innerHTML="Modelo de registro de eventos tradicional";
+            // para que el elemento html deje de tener el onclick activado:
+            document.getElementById("tradicional").onclick=null;
+        }
+    </script>
+    <!--Inconveniente: pagina debe estar totalmente cargada para poder usar las funciones del DOM.-->
+    <h3 id="tradicional2">Pulsa aqui para ver que se ejecuta</h3>
+    
+    <br>
+    <script>
+        window.onload= function(){
+            alert('La pagina se ha cargado correctamente');
+            document.getElementById("tradicional2").onclick=miMensaje; //sin parentesis!!!!
+        }
+
+        function miMensaje(){
+            document.getElementById("tradicional2").innerHTML = "Modelo de registro de eventos tradicional";
+        }
+
+    </script>
+</body>
+</html>

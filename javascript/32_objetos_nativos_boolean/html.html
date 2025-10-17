@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // valor por defecto de un objeto nativo Boolean siempre es false
+        alert(Boolean(10>9));
+
+        // todos los valores reales son true:
+        alert("100 es "+ Boolean(100));
+        alert("Hola es "+ Boolean("Hola"));
+
+        // todos los valores que no son reales son falsos:
+        alert("0 e:s "+ Boolean(0));
+        alert("undefined es: "+ Boolean(undefined));
+        alert("null es: "+ Boolean(null));
+        alert("false es: "+ Boolean(false));
+        alert("NaN es: "+Boolean(NaN));
+
+        var g;
+
+        if (!g) {
+            alert("g no esta definidaaa!")
+        }
+
+
+    </script>
+    
+</body>
+</html>

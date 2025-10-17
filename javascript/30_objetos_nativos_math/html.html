@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* caracteristicas:
+        - permite realizar operaciones matematicas.
+        - no es un constructor: No usamos var x = new Math(), no hay que instanciarlo.
+        - Ej: var pi = Math.PI; var raiz = Math.sqrt(36);
+        */
+
+        // propiedades:
+        
+        // E, LN2, LN10, LOG2E, LOG10E, PI, SQRT1_2, SQRT2
+        var pi = Math.PI;
+        alert("El numero Pi vale: "+ pi);
+
+        // metodos:
+
+        // random(); Devuelve un numero aleatorio entre 0 y 1
+        alert("Numero aleatorio: "+ Math.random());
+
+        // max(tupla_numeros) // min(tupla_numeros)
+        alert("Valor maximo: "+ Math.max(1,2,3,4,5,6,7));
+        alert("Valor minimo: "+ Math.min(1,2,3,4,5,6,7));
+
+        // round(numero)
+        var a = 4.3;
+        alert("Redondeo de a es "+Math.round(a));
+
+        // ceil(numero) redondea siempre al alza.
+        alert("Redondeo siempre al alza de "+ Math.ceil(a));
+
+        //floor(numero) redondea siempre a la baja
+        alert("Redondeo siempre a la baja de "+ Math.floor(a));
+
+
+        // pow(base,exponente): elevado a
+        // Desde ES7, podemos usar base**exponente
+        alert("La potencia de 3 elevado a 2 es : "+Math.pow(3,2));
+
+        // sqrt(numero): devuelve raiz del numero:
+        alert("Raiz de 36 es: "+Math.sqrt(36));
+
+        // abs(numero)
+        alert("Valor absoluto de numero -5 es: "+ Math.abs(-5));
+
+        // metodos trigonometricos:
+        // sin, cos, tan, asin, acos, atan
+
+    </script>
+</body>
+</html>

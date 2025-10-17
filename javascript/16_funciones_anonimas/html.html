@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //sintaxis de funcion no anonima:
+        //function nombre (parametros) {instrucciones}
+
+        // sintaxis funcion anonima:
+        // function (parametros) {instrucciones}
+
+        // sirve para poder asignarse a una variable:
+        
+        var producto = function (a,b) {return a * b};
+        // se invocan llamando a la variable a la que se asigna la funcion anonima
+        alert(producto(3,5));
+
+        //otra forma de crear funcion anonima (con constructor function):
+        var miFuncion = new Function ("a", "b", "return a*b;");
+        alert(miFuncion(5,7));
+
+        //funciones anonimas autoinvocadas:
+        (function () {alert("Hola!");}())
+
+
+    </script>
+</body>
+</html>

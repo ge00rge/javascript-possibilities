@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--Trabajar cookies con eventos-->
+    <button type="button" id="vertodas">Ver todas las cookies</button>
+    <button type="button" id="crearcookie1">Crear cookie 1</button>
+    <button type="button" id="crearcookie2">Crear cookie 2</button>
+    <button type="button" id="borrarcookie1">Borrar cookie 1</button>
+    <button type="button" id="borrarcookie2">Borrar cookie 2</button>
+
+
+    <script>
+
+        document.getElementById("vertodas").addEventListener("click",vertodas, false);
+        document.getElementById("crearcookie1").addEventListener("click",crearcookie, false);
+        document.getElementById("crearcookie2").addEventListener("click",crearcookie, false);
+        document.getElementById("borrarcookie1").addEventListener("click",borrarcookie, false);
+        document.getElementById("borrarcookie2").addEventListener("click",borrarcookie, false);
+
+
+        function vertodas(){
+            alert(document.cookie);
+        }
+
+        function crearcookie(e){
+            if (!e){ e=window.event}
+
+            if (e.target.id=="crearcookie1"){
+                document.cookie="nombre=Jorge;";
+            }
+            else if (e.target.id=="crearcookie2"){
+                document.cookie="apellido=Sanchez;";
+            }
+        }
+
+        function borrarcookie(e){
+            if (!e){ e=window.event}
+
+            if (e.target.id=="borrarcookie1"){
+                document.cookie="nombre=; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+            }
+            else if (e.target.id=="borrarcookie2"){
+                document.cookie="apellido=; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+            }
+        }
+
+    </script>
+</body>
+</html>

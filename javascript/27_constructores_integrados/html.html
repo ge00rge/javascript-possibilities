@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // No usar contructores integrados, es mas rapido usar objetos nativos: 
+        //1. String: 
+        var x1 = new String(); //No utilizar si hay datos primitivos.
+        var y1 = "Jorge";
+        
+        //2. number:
+        var x2 = new Number(); // No utilizar.
+        var y2 = 3;
+
+        //3. Boolean:
+        var x3 = new Boolean(); // No utilizar.
+        var y3= true;
+
+        //4. Array:
+        var x4 = new Array(); // No utilizar.
+        var y4= [3,2,"Jorge"];
+
+        //5. RegExp:
+        var x5= new RegExp(); // No utilizar.
+        var y5 = /()/;
+
+        //6. Function:
+        var x6=new Function(); // No utilizar.
+        var y6 = function () {};
+
+        //7. Date:
+        var x7 = new Date();
+
+        //8. Math: no se puede declarar con new porque es un objeto global.
+
+        //9. Object:
+        var x8 = {};
+        
+
+    </script>
+
+</html>

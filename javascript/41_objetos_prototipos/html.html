@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* 
+        definicion: objetos de js tienen un objeto asociado llamado prototipos del cual el objeto de js hereda sus propiedades.
+        
+        sintaxis de creacion de prototipo de objeto usando funcion constructor:
+        function Persona:
+        
+        */
+
+        function Persona(nombre, apellido){
+            this.nombre = nombre;
+            this.apellido=apellido;
+            
+            this.nombreCompleto = function(){
+                return this.nombre+" "+ this.apellido;
+            }
+        }
+
+        var jorge = new Persona("Jorge", "Sanchez");
+        var miguel = new Persona("Miguel", "hernando");
+
+        // añadir propiedades a un objeto
+        jorge.nacionalidad = "arabe";
+
+        // añadir metodo a un objeto
+        jorge.gustos= function (){
+            return "a"+ this.nombre+"comer";
+        }
+
+        /* Añadir propiedad a un prototipo:
+        - Añadiendo directamente sobre la definicion del prototipo 
+          con sintaxis: nombre_objeto.prototype.propiedad
+        */
+       Persona.prototype.muerte = 2080;
+
+        /* Añadir metodo a un prototipo:
+        - Añadiendo directamente sobre la definicion del prototipo 
+          con sintaxis: nombre_objeto.prototype.metodo
+        */
+        Persona.prototype.defuncion = function(){
+            return "defuncion el año: "+ this.muerte;
+        }
+
+        var alan = new Persona("Jorge", "Sanchez")
+        alert(alan.muerte);
+        alert(alan.defuncion());
+
+    </script>
+</body>
+</html>

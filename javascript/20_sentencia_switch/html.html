@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* Switch:
+            se utiliza para hacer diferentes acciones basadas en diferentes codniciones.
+            sintaxis:
+                switch (expresion){
+                    case valor_1:
+                        instrucciones valor_1
+                        break;
+                    case valor_n:
+                        instrucciones valor_n
+                        break;
+                    default:
+                        Instrucciones en caso de que no se cumpla ninguna condicion.
+                }
+        */ 
+
+        var nota = 3
+        var mensaje= ""
+        switch (nota){
+            // Cuando las instrucciones sean repetidas se les dara las instrucciones del primer caso que las tenga.
+            case 0:
+            case 1:
+            case 2:
+            case 3:
+            case 4:
+                mensaje = "Suspenso";
+                break;
+
+            case 5:
+                mensaje = "Aprobado";
+                break;
+
+            case 5:
+                mensaje = "Aprobado justo";
+                break;
+            
+            case 6:
+                mensaje = "Aprobado ok";
+                break;
+            
+            case 7:
+                mensaje = "notable";
+                break;
+            
+            case 8:
+                mensaje = "wow";
+                break;
+            
+            case 9:
+                mensaje = "much wow";
+                break;
+
+            case 10:
+                mensaje = "super wow";
+                break;
+            
+            default:
+            // ejecuta cuando ningun caso anterior se dé:
+                mensaje = "What?"
+                break;
+        }
+        alert(mensaje);
+    </script>
+</body>
+</html>

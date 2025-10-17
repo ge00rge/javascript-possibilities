@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--Definimos etiqueta sobre la que escribiremos las propiedades del objeto window-->
+    <p id="ventana"></p>
+
+    <!--Definimos etiqueta para visualizar el setInterval:-->
+    <p id="reloj"></p>
+    <script>
+        /*
+        caracteristicas:
+        - representa ventana abierta en un navegador.
+        - si una ventana tiene etiquetas tipo iframe el navegador crea un objeto window para el html inicial y luego uno para cada iframe.
+        - todos los objetos, funciones, variables son miembros del objeto window: funciones son sus metodos y las variables globales y DOM sus propiedades.
+        - No todos los metodos sirven para todos los navegadores.
+        */
+        
+        // +++++++++++ PROPIEDADES DE WINDOW:
+
+        // 1- propiedades de window: 
+
+        // nombre de la ventana:
+
+        window.name = "mi ventana";
+        var texto = "";
+        texto += "<br>Nombre: "+ window.name;
+        
+        // tamaño de la ventana CON toolbar y scrollbar:
+        // Nota: todas las medidas que aparecen son en pixels:
+        texto += "<br>Ancho externo:" + window.outerWidth;
+        texto += "<br>Alto externo: " + window.outerHeight;
+
+        // tamaño de la ventana SIN toolbar y scrollbar:
+        texto += "<br>Ancho interno:" + window.innerWidth;
+        texto += "<br>Alto interno: " + window.innerHeight;
+
+        // dónde se encuentra situado el scroll horizontal y vertical:
+        texto+= "<br>Scroll hortizontal: "+window.pageXOffset;
+        texto+= "<br>Scroll vertical: "+window.pageYOffset;
+
+
+        // distancia de la ventana desde la izquierda y desde arriba:
+        texto+= "<br>Distancia desde la izquierda: "+window.screenX;
+        texto+= "<br>Distancia desde arriba: "+window.screenY;
+
+        document.getElementById("ventana").innerHTML = texto;
+
+
+        /* 2- propiedades con iframes:
+        
+        - frames: devuelve todos los elementos iframe de la ventana.
+        - frameElement: devueve el frame en el que la ventana esta insertada.
+        - length: devuelve nº de frames de la ventana.
+        - 
+
+        */
+
+
+        /* 3- propiedades con otras ventanas: 
+        (que hayamos creado y a la que podamos acceder a traves de su identificador) 
+        
+        - closed: devuelve booleano si ventana esta cerrada.
+        - frameElement: devuelve referencia con la ventana que creo la ventana actual
+        - parent: devuelve padre de la ventana actual.
+        - self: devuelve la ventana actual.
+
+        */ 
+
+        /* 4- otros objetos del navegador:
+            (no es necesario poner el window delante)
+
+        - window.document
+        - window.navigator
+        - window.screen
+        - window.history
+        - window.localtion
+        */
+
+
+        // +++++++++++ METODOS DE WINDOW:
+
+
+        // (importante declarar una ventana en una variable: de este modo podemos ejecutar sus métodos posteriormente)
+
+        var ventana2;
+
+        // crea ventana:
+        function crearventana(){
+            //ventana2= window.open("http://wwwe.google.com");
+            ventana2 = window.open("","","width=500,height=200");
+            ventana2.document.write("<h1>Mi ventana</h1>");
+        }
+
+        // cierra ventana:
+        function cerrarventana(){
+            ventana2.close();
+        }
+
+        // redimensiona una ventana un numero de pixeles respecto a su tamaño actual:
+        function redimensionarventana(){
+            ventana2.resizeBy(20,20);
+            ventana2.focus();
+        }
+
+
+        // resizeTo = redimensiona ventanan al numero de pixeles especificado:
+    
+        // mueve ventana nº pixeles respecto a su posicion actual:
+        function moverVentana(){
+            ventana2.moveBy(20,20);
+            ventana2.focus();
+        }
+
+        //moveTo = mueve ventana a una posicion concreta
+
+        // scrollBy = mueve las barras de scroll un numero de pixeles desde posicion actual.
+
+        // scrollBy = mueve las barras de scroll a una posicion determinada.
+
+        // poner el foco en la ventana indicada:
+        function enfocaVentana(){
+            ventana2.focus();
+        }
+
+        // imprimir lo que hay en la ventana indicada:
+        function imprimirVentana(){
+            print(); // imprimir ventana 
+            ventana2.print() // imprime la ventna indicada
+            
+        }
+
+        // stop = detener carga de la pagina
+
+
+        // +++++++++++ CUADROS DE DIALOGO DE WINDOW (3 metodos del objeto window):
+
+        // permiten interactuar con usuario sin necesidad de html a traves de formularios.
+
+        // 1- alert(mensaje): muesta mensaje al usuario y no devuelve ningun valor.
+        alert("Hola Jorge!");
+
+        // 2- prompt(mensaje, texto_por_defecto) no obligatorio, escribe texto en el campo de ejemplo:
+        // muestra un mensaje al usuario y un campo que puede contener o no texto por defecto.
+        // Lo que introduczca el usuario se almacenara en una variable a la que se asigna el prompt.
+        var respuesta = prompt("Cual es tu nombre?", "Introduce nombre");
+
+        // 3- confirm(mensaje) y 2 botones: si pulsa aceptar (devuelve true) y si cierra ventana o cancela devuelve false.
+        // si el usuario le da a confimr: muestra un mensaje al usuario y 2 botones.
+        // si el usuario pulsa "aceptar" devuelve true, si pulsa "cancelar" o cierra ventana devuelve false.
+        var respuesta2 = confirm("Te gusta js?");
+        
+        alert((respuesta2) ? "Me alegro!!" : "Vaya eres tonto."); 
+        
+        // +++++++++++ METODOS PARA EJECUTAR INSTRUCCIONES TEMPORIZADAS:
+
+        /*
+        Eventos de tiempo:
+        - objeto window permite ejecutar codigo en intervalos de tiempo.
+        - hay 3 metodos: setTimeout, clearTimeout, setInterval
+        */
+
+        // setTimeout(funcion, milisegundos): se indica cuantos segundos tiene que pasar antes de que la funcion indicada en el 1er parametro se ejecute
+        function saludar(){
+            alert("Hola!");
+        } 
+        
+        // clearTimeout(variable_timeout): si asignamos setTimeout a una variable podemos detener su ejecucion con clearTimeout.
+
+        // setInverval(funcion, milisegundos): repite una funcion cada intervalo de tiempo.
+        var intervalo = setInterval(reloj,1000);
+        function reloj(){
+            var fecha = new Date(); // fecha actual
+            document.getElementById("reloj").innerHTML=fecha.getSeconds();
+        }
+
+    </script>
+
+
+    <!--Metodos temporizados de window:-->
+    <button onclick="setTimeout(saludar,2000)">Saludar</button>
+    <button onclick="sal=setTimeout(saludar,2000)">Saludar</button>
+    <button onclick="clearTimeout(sal)">Cancelar Saludar</button>
+    <button onclick="clearTimeout(intervalo)">Parar reloj</button>
+
+
+    <!--Metodos de window:-->
+    <button onclick="crearventana()">CrearVentana</button>
+    <button onclick="cerrarventana()">CerrarVentana</button>
+    <button onclick="redimensionarventana()">RedimVentana</button>
+    <button onclick="moverVentana()">MoverVentana</button>
+    <button onclick="enfocaVentana()">EnfocarVentana</button>
+    <button onclick="imprimirVentana()">ImprimirVentana</button>
+
+</body>
+</html>

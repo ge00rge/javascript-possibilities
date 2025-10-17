@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="navegador"></p>
+    <script>
+        /*
+        caracteristicas:
+        - guarda info sobre nuestro navegador.
+        - mayoria de navegadores soportan este objeto.
+        
+        Utilidades:
+        Hay ciertos elementos que no funcionan igual dependiendo del navegador con el que trabajamos.
+        Tambien nos puede interesar el idioma que este usando el navegador del usuario para saber en que idioma le devolvemos los mensajes.
+        Tambien si las cookies estan activadas para poder guardar informacion del usuario.
+        Tambien si tiene el objeto de geolocalizacion activado.
+        */
+
+        // propiedades:
+        var text = "";
+        // appCodeName: codeName del navegador
+        text += "<br/>CodeName: "+ navigator.appCodeName;
+        // appCodeName: appName del navegador
+        text += "<br/>AppName: "+ navigator.appName;
+        // appVersion: appVersion del navegador
+        text += "<br/>AppName: "+ navigator.appVersion;
+        // product: appVersion del navegador
+        text += "<br/>product: "+ navigator.product;
+        // platform: plataforma del navegador
+        text += "<br/>platform: "+ navigator.platform;
+        // online: saber si navegador esta online u offline
+        text += "<br/>onLine: "+ navigator.onLine;
+        // language: saber idioma del navegador
+        text += "<br/>idioma: "+ navigator.language;
+        // cookieEnable: saber si cookies estan activadas o no
+        text += "<br/>cookies: "+ navigator.cookieEnabled;
+        // userAgent: cabecera del useragent usado por el navegador ( cabecera que se envia al navegador cuando trabajamos con el navegador)
+        text += "<br/>userAgent: "+ navigator.userAgent;
+        // geolocation: devuelve un objeto geolocation que puede servir para localizar la posicion del usuario:
+        text +="<br/>Geolocation: "+ navigator.geolocation;
+        
+
+        //metodos:
+        // javaEnabled(): devuelve true o false si esta activado Java
+        alert("Java activado: "+ navigator.javaEnabled())
+
+
+
+        document.getElementById("navegador").innerHTML=text;
+
+
+    </script>
+</body>
+</html>

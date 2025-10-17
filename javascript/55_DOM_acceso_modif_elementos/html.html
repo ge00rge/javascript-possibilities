@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <style>
+        .miclase{
+            color:red;
+        }
+    </style>
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+</head>
+
+<!--DOM : estandar que define como acceder a elementos html    
+    Creacion y modificacion de elementos -->
+<body>
+
+    <div id="main">
+        <p id="parrafo1">Este es el primer parrafo</p>
+        <p id="parrafo2">Este es el segundo parrafo</p>
+        <p id="parrafo3"class="miclase">Este es el tercer parrafo</p>
+    </div>
+    <br>
+    <button id="cambiartexto">cambiar texto parrafos</button>
+    <button id="cambiarclase">cambiar clases de parrafos</button>
+    <button id="quitarclase">quitar clase de parrafos</button>
+
+
+    <script>
+       window.addEventListener("load", inicio)
+       
+       function inicio(){
+           document.getElementById("cambiartexto").addEventListener("click",cambiartexto);
+           document.getElementById("cambiarclase").addEventListener("click",cambiarclase);
+           document.getElementById("quitarclase").addEventListener("click",quitarclase);
+
+       }
+
+       function cambiartexto(){
+           // seleccionar unico elemento segun su id:
+           document.getElementById("parrafo1").innerHTML="Modificamos 1er parrafo";
+           // seleccionar todos los elementos segun su tag:
+           document.getElementsByTagName("p")[1].innerHTML="Modificamos 2do parrafo";
+           // seleccionar todos los elementos segun su clase:
+           document.getElementsByClassName("miclase")[0].innerHTML="Modificamos 3er parrafo";
+           // seleccionar un elemento dentro de otro:
+           var ppal = document.getElementById("main");
+           // var parrafo1 = ppal.getElementById("parrafo1");
+
+
+           // seleccionar primer elemento con selector CSS
+           // document.querySelector("p.miClase");
+           // document.querySelector("p.miClase")[0];
+
+       }
+       
+       function cambiarclase(){
+           document.getElementById("parrafo1").setAttribute("class", "miclase");
+           document.getElementById("parrafo2").className="miclase";
+
+       }
+
+       function quitarclase(){
+            // document.getElementById("parrafo1").setAttribute("class","");
+            // document.getElementById("parrafo2").className="";
+            // document.getElementById("parrafo3").className="";
+
+            for (var i=0; i<document.getElementsByTagName("p").length; i++){
+                document.getElementsByTagName("p")[i].className="";
+
+            }
+       }
+
+
+    </script>
+</body>
+</html>

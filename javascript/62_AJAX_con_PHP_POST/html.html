@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.addEventListener("load", inicio);
+        function inicio(){
+            document.getElementById("nombre").addEventListener("keyup", mostrar_nombre);
+        }
+
+        function mostrar_nombre(e){
+            var cadena = e.target.value; // document.getElementById("nombre").value
+         
+            if (cadena.length==0){
+                document.getElementById("sugerencia").innerHTML="";
+
+            }
+            else{
+                var xhr = new XMLHttpRequest();
+                xhr.onreadystatechange = function(){
+                    if (this.readyState==4 && this.status==200){
+                        document.getElementById("sugerencia").innerHTML=this.responseText;
+                    }
+
+                }
+                
+                xhr.open("POST", "array_nombres.php", true);
+                // al ser POST hay que pasar cabecera donde indicamos parametros pasamos (que le pasamos que son utf-8)
+                xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+                // al ser POST especificamos en el send lo que antes pasabamos en el GET en el open despues del ?
+                xhr.send("nombre="+cadena);
+                
+            }
+        }
+
+    </script>
+</head>
+<body>
+    <p><b>Escribe un nombre en el cuadro inferior:</b></p>
+    <form>
+        Nombre:
+        <input type="text" id="nombre">
+    </form>
+    <p>Sugerencias: <span id="sugerencia"></span></p>
+</body>
+</html>

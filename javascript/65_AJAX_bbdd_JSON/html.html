@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.addEventListener("load", inicio);
+        function inicio(){
+            document.getElementById("mostrar").addEventListener("click", mostrar);
+        }
+
+        function mostrar(){
+
+            var puntos =document.getElementById("puntuacion").value;
+            var objeto = {
+                "tabla":"alumnos",
+                "valor":parseInt(puntos)
+            };
+
+
+            var xhr= new XMLHttpRequest();
+            xhr.onreadystatechange = function(){
+                if(this.readyState==4 && this.status==200){
+                    var array = JSON.parse(this.responseText);
+                    for (x of array){
+                        txt += array[x].alumno + " : " + array[x].puntuacion+"<br>";
+                    }
+                    document.getElementById("texto").innerHTML=txt;
+                }
+            }
+            var parametros = JSON.stringify(objeto);
+            // xhr.open("GET", "ajax_json_bbdd.php?objeto="+parametros,true);
+            // xhr.send();
+            xhr.open("POST", "ajax_json_bbdd.php", true);
+            xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhr.send("objeto=" + parametros);
+
+        }
+
+
+    </script>
+</head>
+<body>
+    Puntuacion:
+    <input type="number" id="puntuacion" />
+    <button id="mostrar">Enviar</button>
+    <p id="texto">
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--Recomendable web storage sobre cookies
+        Web storage: permite almacenar datos localmente en navegador del usuario. API de almacenamiento web.
+        Ventajas sobre cookies: es mas seguro y almacena mas info que cookies.
+        Se almanena por origen (combinacion dominio y protocolo). Todas las paginas del mismo origen pueden acceer a los mismos datos.     
+    -->
+    <script>
+        // comprobacion que navegador soporta webStorage:
+        if (typeof(Storage)!=="undefined"){
+            alert("El navegador soporta webStorage");
+        }
+        else{
+            alert("El navegador NO soporta webStorage");
+        }
+
+        // habria que introducir todo el codigo del localstorage dentro del if de arriba!
+
+        // window.localStorage: almacena datos SIN fecha de expiracion ( pero se puede añadir en el setItem)
+        // setItem: permite crear un elemento de almacenamiento web. (Siempre son cadenas!)
+        localStorage.setItem("nombre","Jorge"); // mejor esto
+        localStorage.apellido="Sanchez"; // No usar esta forma
+
+        // getItem: permite consultar un elemento.
+        alert(localStorage.getItem("nombre")); // mejor esto
+        alert(localStorage.apellido); // No usar esta forma
+
+        // removeItem y clear: permite eliminar información de un elemento  
+        localStorage.removeItem("apellido");
+        alert(localStorage.getItem("nombre")+ " "+ localStorage.getItem("apellido"));
+
+        // clear: permite eliminar todos los elementos
+        localStorage.clear();
+        alert(localStorage.getItem("nombre")+ " "+ localStorage.getItem("apellido"));
+
+        // window.sessionStorage: almacena datos durante una sesion (si se cierra una ventana o navegador desaparece).
+        // los metodos a los que llama son los mismos que los de localstorage.
+
+
+
+    </script>
+
+</body>
+</html>

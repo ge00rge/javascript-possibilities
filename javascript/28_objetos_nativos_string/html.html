@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+
+        // OPERACIONES  de string:
+
+        // instanciacion cadena:
+        var daw = "Desarrollo aplicaciones web";
+        var dam = 'Desarrollo aplicaciones web';
+        var asir = "Admin de 'sistemas informaticos'";
+        var smr = "Sistemas \"Microinformaticos\" y Redes";
+        var ciclos = new String("");
+
+        // concatenacion cadenas:
+        ciclos += "Hay 3 ciclos de grado superior: \n";
+        ciclos += daw + ", " + dam + " y " + asir+ "\n";
+        ciclos += " y un ciclo de grado medio: \n"
+        ciclos += smr;
+
+        alert(ciclos);
+    
+        // en w3schools en js reference tenemos los objetos nativos con sus propiedades y metodos que tiene.
+        // length: devuelve longitud de una cadena.
+
+        // PROPIEDADES de string:
+        alert ("Longitud de cadena ciclos es : " + ciclos.length);
+
+        // METODOS de string:
+        // 1- metodos de busqueda - 
+        
+        // charAt(num) devuelve el caracter en una posicion:
+        alert('El caracter 16 de la cadena de ciclos es: '+ciclos.charAt(16));
+
+        // indexOf(caracter) nos devuelve 1ra posicion de un caracter en una cadena:
+        alert("La primera aparicion de la letra a en ciclos es: "+ ciclos.indexOf("a"));
+
+        // lastindexOf(caracter) nos devuelve 1ra posicion de un caracter en una cadena:
+        alert("La ultima aparicion de la letra a en ciclos es: "+ ciclos.lastIndexOf("a"));
+
+        // search(cadena) permite buscar un substr en un string.
+        alert("Busca cadena 'web' en la variable daw:"+daw.search("web"));
+
+        // match(expresion regular): busca una expresion regular en otra cadena
+
+        // 2- metodos de coparacion -
+
+        //localeCompare : devuelve -1= antes, 0=igual, 1=despues
+        alert("Es daw menor que dam? "+ daw.localeCompare(dam));
+
+        // 3- incluye, empieza o termina -
+
+        //includes(string): devuelve true si existe el substr en el string:
+        alert("Incluye 'aplicaciones' daw?: "+ daw.includes('aplicaciones'));
+
+        //startsWith(string): devuelve true si el string empieza por un substring:
+        alert("empieza daw por 'hola'?: "+ daw.startsWith('hola'));
+
+        //endsWith(string): devuelve true si el string acaba por el substring:
+        alert("acaba daw por 'web'? "+ daw.endsWith('web'));
+
+        // 4 - concatenacion y repeticion - 
+
+        //concat(string)
+        alert("concatenacion de daw con dam: "+ daw.concat(dam));
+
+        //repeat(string)
+        alert("repetir daw 3 veces"+ daw.repeat(3));
+
+        // 5 - extraccion -
+        
+        // slice(posicion_inicial, posicion_final)
+        alert("hacemos slice del str daw entre posicion 4 y 6: " + daw.slice(4,6));
+
+        // substring(posicion_inicial, posicion_final) como el slice
+
+        // substr(posicion_inicial, numero de caracteres)
+        alert("La cadena de 5 caracteres que hay a partir del caracter 3  en daw es: "+ daw.substr(3,5));
+
+        // split(char separador, numero de ocurrencias(tipo int))  
+        alert("La cadena separada por espacios es:" + daw.split(' '));
+
+        // string.trim() quita los espacios a la derecha e izq:
+        alert("la cadena sin espacios quedaria: \n"+ " Hola cocacola!!!! ".trim());
+
+        // 6 - mayusculas y minusculas - 
+        
+        //minusculas:
+        alert("minusculas: "+daw.toLocaleLowerCase());
+
+        //mayusculas:
+        alert("mayusculas: "+daw.toLocaleUpperCase());
+
+        // 7 -metodos especiales - 
+
+        // toString: devuelve el valor fmt string.
+        // valueOf: devuelve el valor primitivo del objeto
+
+
+    </script>
+</body>
+</html>

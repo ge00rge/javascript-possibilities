@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<!--No es seguro validar un formulario únicamente con #Javascript o con #HTML. 
+    La validación en el lado del cliente solo garantiza la experiencia de usuario. 
+    Hay que validar los datos en el servidor y en la base de datos para asegurarnos que son correctos.-->
+
+<!--Para ver atributos de la tag input (que usaremos para validacion por html): https://www.w3schools.com/tags/tag_input.asp-->
+<head>
+    <title>VALIDACION DE FORMULARIOS CON HTML5</title>
+</head>
+
+<body>
+    <h1>Formulario</h1>
+    <form action="procesar.php" method="post" id="miFormulario">
+        <table>
+            <tr>
+                <td>Nombre*: </td>
+                <td>
+                    <!--maxlength: hace que el usuario no pueda meter mas de x caracteres
+                        pattern: para regex [A-Za-z]= usuario solo puede meter letras y {2,15} = min y max de caracteres.
+                        title: mensaje que saldra si no se introduce el formato correcto o no cumple alguna de las condiciones.
+                        required: establecer que campo es obligatorio. Saldra mensaje si se envia formulario sin --> 
+                    <input type="text" name="nombre" id="nombre" maxlength=15 pattern="[A-Za-z]{2,15}" title="Introduce entre 2 y 15 letras" required/>
+                </td>
+            </tr>
+            <tr>
+                <td>Edad*: </td>
+                <td>
+                    <!-- type=number, estipula que tiene que ser numerico
+                         min y max= valores minimos y maximos. -->
+                    <input type="number" name="edad" id="edad" min="18" max="75" required/>
+                </td>
+            </tr>
+            <tr>
+                <td>Telefono*: </td>
+                <td>
+                    <!--Metemos patron al ser el input tipo texto-->
+                    <input type="text" name="telefono" id="telefono" pattern="[0-9]{9}" title="Introduce numero de 9 cifras"/>
+                </td>
+            </tr>
+        </table>
+        <p>
+            <input type="submit" value="Enviar" id="enviar" />
+            <input type="reset" value="Borrar" id="borrar" />
+        </p>
+    </form>
+</body>
+
+</html>

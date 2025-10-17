@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        /* parametros y argumentos:
+           Parametros son los nombres que aparecen en definicion de una funcion.
+           Argumentos son los valores que pasamos a una funcion.
+
+            Reglas de parametros: 
+            - No se especifica tipo de parametros.
+            - No se verifican los tipos de los argumentos.
+            - No se comprueba el numero de los argumentos recibidos.
+        */
+
+        //Parametros por defecto:
+        function suma(a,b) {
+            if (b===undefined) {
+                b=0;
+            return a + b;
+        }}
+        var resultado = suma(4);
+        alert(resultado);
+        //Parametros por exceso:
+        function valores(){
+            alert(arguments.length);
+            for (var i=0;i<arguments.length;i++){
+                alert("Argumento "+i+" es "+arguments[i] );
+            }
+        }
+        valores(4,5,3,4,5);
+
+    </script>
+</body>
+</html>
